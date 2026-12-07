@@ -1,0 +1,46 @@
+{
+ "memes": [
+  {
+   "id": "vance-curls",
+   "name": "JD Vance (curls)",
+   "w": 974,
+   "h": 1024
+  },
+  {
+   "id": "vance-bald",
+   "name": "JD Vance (bald)",
+   "w": 1003,
+   "h": 1024
+  },
+  {
+   "id": "bibi-desk",
+   "name": "Netanyahu at his desk",
+   "w": 1024,
+   "h": 987
+  },
+  {
+   "id": "bibi-calling",
+   "name": "Netanyahu calling",
+   "w": 766,
+   "h": 1024
+  },
+  {
+   "id": "biden",
+   "name": "Biden",
+   "w": 970,
+   "h": 1024
+  },
+  {
+   "id": "trump-jesus",
+   "name": "Trump as Jesus",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "id": "pepe",
+   "name": "Pepe",
+   "w": 1024,
+   "h": 882
+  }
+ ]
+}

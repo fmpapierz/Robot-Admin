@@ -80,9 +80,10 @@
     $("pw").value = ""; m.textContent = ""; open(k.key); };
   $("go").onclick = unlock; $("pw").onkeydown = e => { if (e.key === "Enter") unlock(); };
   function open(key) { $("gate").style.display = "none"; $("app").style.display = "block"; $("bar").style.display = "flex"; const f = document.createElement("iframe"); f.allow = "gamepad; microphone; fullscreen; autoplay"; f.src = "game.html"; $("app").appendChild(f);
-    let done = false; const send = () => { if (done) return; try { f.contentWindow.postMessage({ type: "crr-admin", key }, location.origin); } catch (e) { } };
-    addEventListener("message", e => { if (e.origin !== location.origin || !e.data) return; if (e.data.type === "crr-admin-ready") send(); if (e.data.type === "crr-admin-result") { done = true; if (e.data.result !== "ok") alert("The game did not accept the key: " + e.data.result); } });
-    const iv = setInterval(() => { if (done) clearInterval(iv); else send(); }, 1500);
+    /* (the game page loads itself again when it goes to another map: each time it says it is ready, it is given the key again) */
+    let done = false; const send = () => { try { f.contentWindow.postMessage({ type: "crr-admin", key }, location.origin); } catch (e) { } };
+    addEventListener("message", e => { if (e.origin !== location.origin || !e.data) return; if (e.data.type === "crr-admin-ready") { done = false; send(); } if (e.data.type === "crr-admin-result") { done = true; if (e.data.result !== "ok") alert("The game did not accept the key: " + e.data.result); } });
+    setInterval(() => { if (!done) send(); }, 1500);
     $("lock").onclick = () => location.reload(); }
 })();
 </script>
